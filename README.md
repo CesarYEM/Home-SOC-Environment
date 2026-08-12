@@ -21,5 +21,6 @@ Se configuró e instaló el agente de Wazuh en un nodo objetivo ([Windows/Linux]
 ### Evidencias:
 ![Instalación Agente]<img width="429" height="133" alt="image" src="https://github.com/user-attachments/assets/6b1e0ea5-f2f4-4dc4-aaf8-2dc1291089fc" />
 
-![Agente Activo en Dashboard]<img width="1865" height="935" alt="image" src="https://github.com/user-attachments/assets/74fd77ec-d420-4295-ac87-bf8c7de04b96" />
+![Agente Activo en Dashboard]<img width="1863" height="437" alt="image" src="https://github.com/user-attachments/assets/1568f76a-0793-44de-bb9c-08c759d7d0a7" />
+
 
