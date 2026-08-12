@@ -23,4 +23,18 @@ Se configuró e instaló el agente de Wazuh en un nodo objetivo ([Windows/Linux]
 
 ![Agente Activo en Dashboard]<img width="1863" height="437" alt="image" src="https://github.com/user-attachments/assets/1568f76a-0793-44de-bb9c-08c759d7d0a7" />
 
+## 4. Simulación de Eventos y Detección de Amenazas
 
+### Escenario: Simulación de Ataque de Fuerza Bruta
+Se ejecutaron múltiples intentos fallidos de autenticación en el nodo objetivo para validar la capacidad de detección en tiempo real del SIEM.
+
+### Resultados:
+* **Regla Activada:** Detección de fallos de autenticación consecutivos.
+* **Táctica/Técnica MITRE ATT&CK:** T1110 (Brute Force).
+* **Severidad:** Media / Alta.
+
+### Evidencias:
+![Intentos Fallidos]<img width="784" height="287" alt="image" src="https://github.com/user-attachments/assets/03053f58-7b7e-4a5e-b4bc-6da37aaf08f8" />
+![Alerta en Wazuh]<img width="1870" height="549" alt="image" src="https://github.com/user-attachments/assets/1b29ba13-1a06-411d-a1ee-9438c979f1ce" />
+
+![Detalle de Regla MITRE]<img width="932" height="859" alt="image" src="https://github.com/user-attachments/assets/3f912dc7-967b-4dd3-bc3f-dbd91ae65a86" />
