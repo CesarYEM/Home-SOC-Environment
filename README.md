@@ -38,3 +38,26 @@ Se ejecutaron múltiples intentos fallidos de autenticación en el nodo objetivo
 ![Alerta en Wazuh]<img width="1870" height="549" alt="image" src="https://github.com/user-attachments/assets/1b29ba13-1a06-411d-a1ee-9438c979f1ce" />
 
 ![Detalle de Regla MITRE]<img width="932" height="859" alt="image" src="https://github.com/user-attachments/assets/3f912dc7-967b-4dd3-bc3f-dbd91ae65a86" />
+
+## 5. Implementación y Validación de Reglas Personalizadas (Custom Rules)
+
+Para optimizar el monitoreo de cuentas privilegiadas y mitigar el ruido en el SIEM, se diseñó una regla personalizada en XML (`local_rules.xml`). El objetivo es elevar de inmediato la severidad a nivel crítico cuando se detecten ataques dirigidos específicamente al superusuario `root`.
+
+### Configuración de la Regla XML
+* **Rule ID:** `100002`
+* **Severidad:** Nivel `12` (High / Critical)
+* **Regla Padre / Dependencia (`if_sid`):** `2502` (Fallo repetido de autenticación syslog/PAM)
+* **Patrón de coincidencia (`match`):** `root`
+* **Técnica MITRE ATT&CK:** `T1110` (Brute Force)
+
+```xml
+<group name="local,syslog,sshd,custom_rules,">
+  <rule id="100002" level="12">
+    <if_sid>2502</if_sid>
+    <match>root</match>
+    <description>CUSTOM ALERT: Intentos de fuerza bruta detectados contra la cuenta ROOT por SSH</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+  </rule>
+</group>
